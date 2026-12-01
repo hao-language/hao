@@ -1,6 +1,6 @@
 // Basic types, variables, functions, and structs in Hao (zero imports required)
 package examples.basics
-
+    
 // ==========================================
 // 1. BUILT-IN PRIMITIVE TYPES (Reference)
 // ==========================================
