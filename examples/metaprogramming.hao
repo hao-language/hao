@@ -1,0 +1,20 @@
+// Compile-time code execution (@run) in Hao
+package examples.metaprogramming
+
+fn add(x: i32, y: i32) -> i32 {
+    return x + y
+}
+
+// Executed at compile-time; `result` is baked into the binary as a constant `17`
+let result = @run add(8, 9)
+
+fn Main() {
+    println("Metaprogramming example\n")
+    println("Result: {result}")
+}
+
+/* Output:
+Metaprogramming example
+
+Result: 17
+*/
