@@ -1,0 +1,12 @@
+# hao.toml
+[project]
+module = "hao"
+version = "0.1.0"
+description = "Hao Programming Language"
+
+[settings]
+hao = "0.0.1"
+opt = "speed" # Options: "debug", "speed", "size", "none"
+
+[packages]
+# pkg = "0.1.0"
