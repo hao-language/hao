@@ -1,0 +1,61 @@
+// Compile-time execution (@run), file embedding (@load), and conditional compilation (@if)
+package examples.04_metaprogramming
+
+let os = @import("base:os")
+
+fn add(a: i32, b: i32) -> i32 {
+    return a + b
+}
+
+// 1. Compile-time function execution (baked into binary as constant `17`)
+let result = @run add(8, 9)
+
+// 2. Direct file embedding into .rodata (no `fs` import or runtime overhead)
+let html: String = @load("index.html")
+
+// 3. Conditional compilation (dead branches are stripped before type-checking)
+fn clear_console() {
+    @if @target.os == .linux || @target.os == .android {
+        os.shell("clear")
+    } else @if @target.os == .windows {
+        os.shell("cls")
+    } else {
+        @compile_error("Unsupported system")
+    }
+}
+
+fn Main() {
+    clear_console()
+
+    println("Metaprogramming on Hao:\n")
+    println("@run add: {result}")
+    println("\n@load html:\n{html}\n")
+
+    println(
+        "Hao version: {@hao.version}\n" +
+        "Project version: {@project.version}\n" +
+        "Target OS and Arch: {@target.os}, {@target.arch}"
+    )
+}
+
+/* Output:
+Metaprogramming on Hao:
+
+@run add: 17
+
+@load html:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hello World</title>
+</head>
+<body>
+    <h1>Hello, World!</h1>
+</body>
+</html>
+
+Hao version: 0.0.1
+Project version: 0.1.0
+Target OS and Arch: linux, amd64
+*/
