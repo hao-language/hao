@@ -1,0 +1,62 @@
+// Basic types, variables, functions, and structs in Hao (zero imports required)
+package examples.01_basics
+
+// ==========================================
+// 1. BUILT-IN PRIMITIVE TYPES (Reference)
+// ==========================================
+// Signed integers:   i8, i16, i32, i64, i128, isize
+// Unsigned integers: u8, u16, u32, u64, u128, usize
+// Floating-point:    f16, bf16, f32, f64, f128
+// Logic & Slices:    bool, []u8
+// Special types:     void, noreturn, opaque, enum, struct
+// High-level types:  String, Any
+
+// ==========================================
+// 2. FUNCTIONS & VARIABLES
+// ==========================================
+
+// Public by default (use `local fn` for private functions).
+// Return type is `void` when `-> Type` is omitted.
+fn say_welcome() {
+	println("Welcome to Hao!")
+
+	// `let` = immutable (type inferred automatically), `var` = mutable
+	let x = 32
+	var user_name: String = "Homie"
+	user_name = "bro"
+
+	// Built-in string interpolation
+	println("Hello {user_name}! Number is {x}.")
+}
+
+// ==========================================
+// 3. STRUCTURES & METHODS
+// ==========================================
+
+struct Config {
+	name:       String,
+	age:        i32,
+	is_student: bool,
+
+	// Constructor / static method inside struct
+	fn create(name: String, age: i32, active: bool) -> Config {
+		return Config {
+			name:       name,
+			age:        age,
+			is_student: active,
+		}
+	}
+
+	// Instance method (takes `self` as first parameter)
+	fn greet(self: Config) {
+		println("Name: {self.name}\nAge: {self.age}\nStudent: {self.is_student}")
+	}
+}
+
+// Entry point is always `Main` with a capital M
+fn Main() {
+	say_welcome()
+
+	let cfg = Config.create("Alex", 18, true)
+	cfg.greet()
+}
