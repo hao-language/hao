@@ -30,3 +30,7 @@ fn Main() {
 	}
 	// <-- HERE: `arena` is no longer used; the compiler automatically calls `arena.deinit()`
 }
+
+/* Output:
+Last element: [ITEM_9999]
+*/
