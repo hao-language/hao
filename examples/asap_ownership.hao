@@ -18,3 +18,7 @@ fn Main() {
 	println(greeting)
 	// <-- HERE: `greeting` is freed right after printing, without waiting for `Main()` to exit
 }
+
+/* Output:
+Hello, Alexey!
+*/
