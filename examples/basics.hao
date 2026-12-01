@@ -18,15 +18,15 @@ package examples.basics
 // Public by default (use `local fn` for private functions).
 // Return type is `void` when `-> Type` is omitted.
 fn say_welcome() {
-    println("Welcome to Hao!")
+	println("Welcome to Hao!")
 
-    // `let` = immutable (type inferred automatically), `var` = mutable
-    let x = 32
-    var user_name: String = "Homie"
-    user_name = "bro"
+	// `let` = immutable (type inferred automatically), `var` = mutable
+	let x = 32
+	var user_name: String = "Homie"
+	user_name = "bro"
 
-    // Built-in string interpolation
-    println("Hello {user_name}! Number is {x}.")
+	// Built-in string interpolation
+	println("Hello {user_name}! Number is {x}.")
 }
 
 // ==========================================
@@ -34,29 +34,29 @@ fn say_welcome() {
 // ==========================================
 
 struct Config {
-    name:       String,
-    age:        i32,
-    is_student: bool,
+	name:       String,
+	age:        i32,
+	is_student: bool,
 
-    // Constructor / static method inside struct
-    fn create(name: String, age: i32, active: bool) -> Config {
-        return Config {
-            name:       name,
-            age:        age,
-            is_student: active,
-        }
-    }
+	// Constructor / static method inside struct
+	fn create(name: String, age: i32, active: bool) -> Config {
+		return Config {
+			name:       name,
+			age:        age,
+			is_student: active,
+		}
+	}
 
-    // Instance method (takes `self` as first parameter)
-    fn greet(self: Config) {
-        println("Name: {self.name}\nAge: {self.age}\nStudent: {self.is_student}")
-    }
+	// Instance method (takes `self` as first parameter)
+	fn greet(self: Config) {
+		println("Name: {self.name}\nAge: {self.age}\nStudent: {self.is_student}")
+	}
 }
 
 // Entry point is always `Main` with a capital M
 fn Main() {
-    say_welcome()
+	say_welcome()
 
-    let cfg = Config.create("Alex", 18, true)
-    cfg.greet()
+	let cfg = Config.create("Alex", 18, true)
+	cfg.greet()
 }
