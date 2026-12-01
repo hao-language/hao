@@ -4,17 +4,17 @@ package examples.asap_ownership
 let str = @import("base:strings")
 
 fn Main() {
-  // Allocate a string on the heap  
-  let raw_name = str.from("  Alexey  ")  
+	// Allocate a string on the heap  
+	let raw_name = str.from("  Alexey  ")  
   
-  // Create a new trimmed, lowercase string
-  let clean_name = str.to_lower(raw_name.trim())
-  // <-- HERE: `raw_name` is no longer used; the compiler inserts `free(raw_name)` right here
+	// Create a new trimmed, lowercase string
+	let clean_name = str.to_lower(raw_name.trim())
+	// <-- HERE: `raw_name` is no longer used; the compiler inserts `free(raw_name)` right here
   
-  // format the greeting massage
-  let greeting = @format("Hello, {clean_name}!")
-  // <-- HERE: `clean_name` was last used; the compiler frees it immediately 
+	// format the greeting massage
+	let greeting = @format("Hello, {clean_name}!")
+	// <-- HERE: `clean_name` was last used; the compiler frees it immediately 
   
-  println(greeting)
-  // <-- HERE: `greeting` is freed right after printing, without waiting for `Main()` to exit
+	println(greeting)
+	// <-- HERE: `greeting` is freed right after printing, without waiting for `Main()` to exit
 }
