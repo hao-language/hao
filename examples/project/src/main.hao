@@ -6,6 +6,7 @@ fn Main() {
   println("Welcome to Base-Project!\n")
  
   let res = math.add(10, 20) // using mine package
+  // `let res2 = math.min(20, 10)` Output: function `min` not founded in `math` package
   println("Result: {res}")
 }
 
