@@ -8,10 +8,10 @@ fn add(a: i32, b: i32) -> i32 {
 }
 
 // 1. Compile-time function execution (baked into binary as constant `17`)
-let result = @run add(8, 9)
+let result = @run { add(8, 9) }
 
 // 2. Direct file embedding into .rodata (no `fs` import or runtime overhead)
-let html: String = @load("index.html")
+let html: String = @load("index.html") // conditionally existing file
 
 // 3. Conditional compilation (dead branches are stripped before type-checking)
 fn clear_console() {
