@@ -3,3 +3,7 @@ package main
 fn Main() {
   println("Hello, World!")
 }
+
+/* Output:
+Hello, World!
+*/
