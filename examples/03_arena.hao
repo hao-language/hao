@@ -1,8 +1,8 @@
 // An example of Context Arenas combined with ASAP destruction
 package examples.03_arena
 
-let str = @import("base:strings")
-let mem = @import("base:mem")
+let str = @import("base/strings")
+let mem = @import("base/mem")
 
 fn Main() {
 	// Allocate a 4 KB arena on the heap.
