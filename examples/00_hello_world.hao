@@ -1,6 +1,6 @@
 package main
 
-fn Main() {
+fn Run() {
   println("Hello, World!")
 }
 
