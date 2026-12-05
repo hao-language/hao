@@ -9,6 +9,16 @@
 * **[`examples/`](./examples)** — Syntax showcase, memory management models (`ASAP Ownership`, `Context Arenas`), and compile-time metaprogramming examples.
 * **[`specs/`](./specs)** — Draft language specifications, compiler pipeline architecture, and design notes.
 
+## Hello World in Hao
+
+```hao
+package main
+
+fn Run() {
+  println("Hello, World!")
+}
+```
+
 ### License
 
 Licensed under the [Apache License 2.0](./LICENSE).
