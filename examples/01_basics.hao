@@ -53,8 +53,8 @@ struct Config {
 	}
 }
 
-// Entry point is always `Main` with a capital M
-fn Main() {
+// Entry point is always `Run` with a capital R
+fn Run() {
 	say_welcome()
 
 	let cfg = Config.create("Alex", 18, true)
