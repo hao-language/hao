@@ -3,7 +3,7 @@ package examples.02_ownership
 
 let str = @import("base/strings")
 
-fn Main() {
+fn Run() {
 	// Allocate a string on the heap  
 	let raw_name = str.from("  Alexey  ")  
   
