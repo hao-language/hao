@@ -1,5 +1,5 @@
 // Compile-time execution (@run), file embedding (@load), and conditional compilation (@if)
-package examples.metaprogramming
+package examples.04_metaprogramming
 
 let os = @import("base:os")
 let env = @import("base:env")
