@@ -25,7 +25,7 @@ fn clear_console() {
     }
 }
 
-fn Main() {
+fn Run() {
     clear_console()
 
     println("Metaprogramming on Hao:\n")
