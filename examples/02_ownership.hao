@@ -1,7 +1,7 @@
 // An example of ownership with ASAP (As Soon As Possible) destruction
 package examples.02_ownership
 
-let str = @import("base:strings")
+let str = @import("base/strings")
 
 fn Main() {
 	// Allocate a string on the heap  
