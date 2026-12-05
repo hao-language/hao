@@ -1,7 +1,7 @@
 # Hao Language Specification: Overview & Architecture
 
 * **Status:** Draft (WIP)
-* **Specification Version:** 0.0.1
+* **Specification Version:** 0.0.2
 * **Target Domain:** High-level systems programming, network engines, browser and UI components, CLI utilities, and embeddable native libraries.
 
 ---
@@ -28,7 +28,7 @@ Compilation of a Hao project follows a strict 4-stage pipeline:
                 ▼
 1. FRONTEND (Lexer + Parser + Type Checker)
    - Automatic Semicolon Insertion (ASI) at the lexer level.
-   - AST construction and namespace resolution (`base:`, `vendor:`, `sys:`).
+   - AST construction and namespace resolution (`base/`, `vendor/`, `sys/`).
                 │
                 ▼
 2. MIDDLE-END (Custom SSA + Metaprogramming)
@@ -59,19 +59,19 @@ Hao uses a hybrid, deterministic memory model without garbage collection or life
 
 ### 4. Module System & Foreign Ecosystem
 
-* **Project Configuration:** A root `hao.toml` file defines the module name, compiler version, optimization profile, and external dependencies.
+* **Project Configuration:** A root `build.hao` file defines the module name, compiler version, optimization profile, and external dependencies.
 * **Root Namespaces:**
-  * `base:` — Hao standard library (`base:os`, `base:io`, `base:mem`, `base:strings`).
-  * `sys:` — Low-level OS and architecture-specific primitives (`sys:linux`, `sys:android`, `sys:windows`).
-  * `vendor:` — Curated, ready-to-use bindings for popular native libraries (`vendor:sqlite`, `vendor:lwip`, `vendor:openssl`) bundled with the toolchain.
-  * `pkg:` — External third-party packages declared in `hao.toml`.
-* **Headerless C FFI (`Zero C Compiler`):** Both `vendor:` packages and custom foreign imports load shared libraries (`.so` / `.dll`) dynamically at runtime via direct OS symbol resolution (`dlopen`/`dlsym` or `LoadLibrary`/`GetProcAddress`) and invoke functions directly according to the platform C ABI—requiring no C compiler, no C headers, and no `libc`.
+  * `base/` — Hao standard library (`base/build`, `base/os`, `base/env`, `base/io`, `base/mem`, `base/strings`).
+  * `sys:` — Low-level OS and architecture-specific primitives (`sys/linux`, `sys/android`, `sys/windows`).
+  * `vendor/` — Curated, ready-to-use bindings for popular native libraries.
+  * `pkg/` — External third-party packages declared in `hao.toml`.
+* **Headerless C FFI (`Zero C Compiler`):** Both `vendor/` packages and custom foreign imports load shared libraries (`.so` / `.dll`) dynamically at runtime via direct OS symbol resolution (`dlopen`/`dlsym` or `LoadLibrary`/`GetProcAddress`) and invoke functions directly according to the platform C ABI—requiring no C compiler, no C headers, and no `libc`.
 
 ---
 
 ### 5. Native Asynchronous I/O
 
-Instead of heavy runtime-managed green threads, Hao provides a completion-based I/O event queue (`EventLoop` in `base:io`):
+Instead of heavy runtime-managed green threads, Hao provides a completion-based I/O event queue (`EventLoop` in `base/io`):
 * **Linux / Android:** Direct interface over `io_uring` / `epoll` via raw syscalls.
 * **Windows:** Native `IOCP`.
 * **WebAssembly:** Direct integration with the host browser Event Loop.
@@ -80,7 +80,7 @@ Instead of heavy runtime-managed green threads, Hao provides a completion-based 
 
 ### 6. Core Syntax Conventions
 
-* **Entry Point:** A public `fn Main()` function in the root package.
+* **Entry Point:** A public `fn Run()` function in the root package.
 * **Visibility:** All declarations are public by default; the `local` modifier restricts visibility to the current module.
 * **Mutability:** `let` declares an immutable binding; `var` declares a mutable variable.
 * **Error Handling:** Lightweight error unions (`!T`) handled via `try` propagation or `catch (err) { ... }` blocks.
