@@ -1,23 +1,24 @@
 // Compile-time execution (@run), file embedding (@load), and conditional compilation (@if)
-package examples.04_metaprogramming
+package examples.metaprogramming
 
 let os = @import("base:os")
+let env = @import("base:env")
 
 fn add(a: i32, b: i32) -> i32 {
     return a + b
 }
 
 // 1. Compile-time function execution (baked into binary as constant `17`)
-let result = @run { add(8, 9) }
+let result = @run add(8, 9)
 
 // 2. Direct file embedding into .rodata (no `fs` import or runtime overhead)
-let html: String = @load("index.html") // conditionally existing file
+let html: String = @load("index.html")
 
 // 3. Conditional compilation (dead branches are stripped before type-checking)
 fn clear_console() {
-    @if @target.os == .linux || @target.os == .android {
+    @if env.target_os == .linux || env.target_os == .android {
         os.shell("clear")
-    } else @if @target.os == .windows {
+    } else @if env.targer_os == .windows {
         os.shell("cls")
     } else {
         @compile_error("Unsupported system")
@@ -32,9 +33,9 @@ fn Main() {
     println("\n@load html:\n{html}\n")
 
     println(
-        "Hao version: {@hao.version}\n" +
-        "Project version: {@project.version}\n" +
-        "Target OS and Arch: {@target.os}, {@target.arch}"
+        "Hao version: {env.hao_version}\n" +
+        "Project version: {env.project.version}\n" +
+        "Target OS and Arch: {env.target_os}, {env.target_arch}"
     )
 }
 
