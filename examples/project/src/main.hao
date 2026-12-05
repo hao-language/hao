@@ -2,7 +2,7 @@ package main
 
 let math = @import("project/math") // project/math/
 
-fn Main() {
+fn Run() {
   println("Welcome to Base-Project!\n")
  
   let res = math.add(10, 20) // using mine package
