@@ -1,6 +1,6 @@
 package main
 
-let math = @import("math") // project/math/
+let math = @import("project/math") // project/math/
 
 fn Main() {
   println("Welcome to Base-Project!\n")
