@@ -1,8 +1,8 @@
 // Compile-time execution (@run), file embedding (@load), and conditional compilation (@if)
 package examples.04_metaprogramming
 
-let os = @import("base:os")
-let env = @import("base:env")
+let os = @import("base/os")
+let env = @import("base/env")
 
 fn add(a: i32, b: i32) -> i32 {
     return a + b
