@@ -4,7 +4,7 @@ package examples.03_arena
 let str = @import("base/strings")
 let mem = @import("base/mem")
 
-fn Main() {
+fn Run() {
 	// Allocate a 4 KB arena on the heap.
 	// No `defer arena.deinit()` needed — ASAP will destroy it automatically at the end.
 	var arena = mem.Arena.init(4096)
